@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BilingualMediaDigest",
+  "type": "object",
+  "required": [
+    "meta",
+    "executive_summary",
+    "key_takeaways",
+    "chapters",
+    "quotes",
+    "glossary",
+    "transcript"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["title_en", "title_zh", "duration_formatted"],
+      "properties": {
+        "title_en": { "type": "string" },
+        "title_zh": { "type": "string" },
+        "subtitle_en": { "type": "string" },
+        "subtitle_zh": { "type": "string" },
+        "show_en": { "type": "string" },
+        "show_zh": { "type": "string" },
+        "duration_formatted": { "type": "string" },
+        "audio_rel_path": { "type": "string" },
+        "source_url": { "type": "string" },
+        "video_path": { "type": "string" },
+        "thumbnail_path": { "type": "string" },
+        "speakers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "role_en": { "type": "string" },
+              "role_zh": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "executive_summary": {
+      "type": "object",
+      "properties": {
+        "tldr_en": { "type": "string" },
+        "tldr_zh": { "type": "string" },
+        "paragraphs_en": { "type": "array", "items": { "type": "string" } },
+        "paragraphs_zh": { "type": "array", "items": { "type": "string" } },
+        "highlights": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title_en": { "type": "string" },
+              "title_zh": { "type": "string" },
+              "caption_en": { "type": "string" },
+              "caption_zh": { "type": "string" },
+              "timestamp_seconds": { "type": "number" },
+              "timestamp_formatted": { "type": "string" },
+              "image_timestamp_seconds": { "type": "number" },
+              "image_timestamp_formatted": { "type": "string" },
+              "image_path": { "type": "string" },
+              "image_width": { "type": "integer" },
+              "image_height": { "type": "integer" }
+            }
+          }
+        }
+      }
+    },
+    "key_takeaways": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category_en": { "type": "string" },
+          "category_zh": { "type": "string" },
+          "title_en": { "type": "string" },
+          "title_zh": { "type": "string" },
+          "detail_en": { "type": "string" },
+          "detail_zh": { "type": "string" },
+          "timestamp_seconds": { "type": "number" },
+          "timestamp_formatted": { "type": "string" },
+          "image_path": { "type": "string" },
+          "image_timestamp_seconds": { "type": "number" },
+          "image_timestamp_formatted": { "type": "string" },
+          "image_caption_en": { "type": "string" },
+          "image_caption_zh": { "type": "string" },
+          "image_width": { "type": "integer" },
+          "image_height": { "type": "integer" }
+        }
+      }
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "start_seconds": { "type": "number" },
+          "time_range": { "type": "string" },
+          "title_en": { "type": "string" },
+          "title_zh": { "type": "string" },
+          "summary_en": { "type": "string" },
+          "summary_zh": { "type": "string" },
+          "bullets_en": { "type": "array", "items": { "type": "string" } },
+          "bullets_zh": { "type": "array", "items": { "type": "string" } },
+          "image_path": { "type": "string" },
+          "image_timestamp_seconds": { "type": "number" },
+          "image_timestamp_formatted": { "type": "string" },
+          "image_caption_en": { "type": "string" },
+          "image_caption_zh": { "type": "string" },
+          "image_width": { "type": "integer" },
+          "image_height": { "type": "integer" }
+        }
+      }
+    },
+    "quotes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "speaker": { "type": "string" },
+          "timestamp_seconds": { "type": "number" },
+          "timestamp_formatted": { "type": "string" },
+          "quote_en": { "type": "string" },
+          "quote_zh": { "type": "string" },
+          "context_en": { "type": "string" },
+          "context_zh": { "type": "string" },
+          "image_path": { "type": "string" },
+          "image_timestamp_seconds": { "type": "number" },
+          "image_timestamp_formatted": { "type": "string" },
+          "image_caption_en": { "type": "string" },
+          "image_caption_zh": { "type": "string" },
+          "image_width": { "type": "integer" },
+          "image_height": { "type": "integer" }
+        }
+      }
+    },
+    "glossary": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "term_en": { "type": "string" },
+          "term_zh": { "type": "string" },
+          "definition_en": { "type": "string" },
+          "definition_zh": { "type": "string" }
+        }
+      }
+    },
+    "transcript": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "start": { "type": "number" },
+          "end": { "type": "number" },
+          "start_formatted": { "type": "string" },
+          "end_formatted": { "type": "string" },
+          "speaker": { "type": "string" },
+          "topic_en": { "type": "string" },
+          "topic_zh": { "type": "string" },
+          "text_en": { "type": "string" },
+          "text_zh": { "type": "string" }
+        }
+      }
+    }
+  }
+}
